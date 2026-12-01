@@ -16,7 +16,9 @@ dotenv.config();
 const app = express();
 
 // CORS configuration
-const origins = (process.env.ALLOWED_ORIGINS || "http://localhost:5173")
+const origins = (
+  process.env.ALLOWED_ORIGINS || "https://lasu-lost-and-found-main.vercel.app/"
+)
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
