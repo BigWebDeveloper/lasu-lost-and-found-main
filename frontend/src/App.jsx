@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
+import usePullToRefresh from "./hooks/usePullToRefresh";
+
 import {
   AlertCircle,
   ArrowRight,
@@ -20,6 +22,7 @@ import { categories, today } from "./data/constants.js";
 import { getInitialTheme } from "./utils/listing.js";
 
 export default function App() {
+  usePullToRefresh();
   const [listings, setListings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
