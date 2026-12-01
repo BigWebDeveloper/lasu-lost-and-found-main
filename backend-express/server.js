@@ -3,6 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import path from "path";
 import "dotenv/config";
+import { fileURLToPath } from "url";
 
 import connectDB from "./config/db.js";
 
@@ -14,6 +15,8 @@ import errorMiddleware from "./middleware/error.middleware.js";
 dotenv.config();
 
 const app = express();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // CORS configuration
 const allowedOrigins = [
@@ -42,6 +45,8 @@ app.get("/api/health", (req, res) => {
 app.use("/api/listings", listingRoutes);
 
 app.use("/api/uploads", uploadRoutes);
+
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // Handle unknown routes
 app.use((req, res) => {
