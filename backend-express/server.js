@@ -16,22 +16,18 @@ dotenv.config();
 const app = express();
 
 // CORS configuration
-const origins = (
-  process.env.ALLOWED_ORIGINS || "https://lasu-lost-and-found-main.vercel.app/"
-)
-  .split(",")
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://lasu-lost-and-found-main.vercel.app",
+];
 
 app.use(
   cors({
-    origin: origins,
-    credentials: false,
-    methods: ["GET", "POST", "PATCH"],
-    allowedHeaders: ["Content-Type"],
+    origin: allowedOrigins,
+    methods: ["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
-
 // Parse JSON requests
 app.use(express.json());
 
