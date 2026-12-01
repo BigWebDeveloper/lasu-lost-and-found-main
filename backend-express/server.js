@@ -31,11 +31,6 @@ app.use(
 // Parse JSON requests
 app.use(express.json());
 
-// Serve uploaded images
-const uploadDir = path.resolve(process.env.UPLOAD_DIR || "uploads");
-
-app.use("/uploads", express.static(uploadDir));
-
 // Health check
 app.get("/api/health", (req, res) => {
   res.status(200).json({
